@@ -64,23 +64,32 @@
         <path class="ef-flap" d="M0 0 H440 L246 162 Q220 182 194 162Z"/>
         <path class="ef-line" d="M0 0 L194 162 Q220 182 246 162 L440 0"/>
       </svg>
-      <button class="seal" id="openBtn" type="button" aria-label="নিমন্ত্রণপত্র খুলুন, open the invitation">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
+      <button class="perch" id="openBtn" type="button" aria-label="নিমন্ত্রণপত্র খুলুন, open the invitation">
+        <span class="perch-ring" aria-hidden="true"></span>
+        <svg class="pfly" viewBox="-50 -42 100 84" aria-hidden="true">
           <defs>
-            <clipPath id="sealL"><path d="M0 0H53L47 21 55 38 45 57 54 77 48 100H0Z"/></clipPath>
-            <clipPath id="sealR"><path d="M100 0H53L47 21 55 38 45 57 54 77 48 100H100Z"/></clipPath>
-            <g id="sealArt">
-              <path class="seal-wax" d="M50 3c9 0 13 6 21 9s16 3 20 11 1 14 4 22 5 13 1 21-11 10-16 17-9 13-18 14-11-2-19-1-15 1-22-5-6-13-11-20-9-12-8-21 6-12 8-20 2-15 9-20 13-3 20-5S43 3 50 3Z"/>
-              <circle class="seal-ring" cx="50" cy="50" r="33"/>
+            <linearGradient id="wingUp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2b33d"/><stop offset=".55" stop-color="#e05a2b"/><stop offset="1" stop-color="#b81d24"/></linearGradient>
+            <linearGradient id="wingLo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e05a2b"/><stop offset="1" stop-color="#8f1219"/></linearGradient>
+            <g id="wingHalf">
+              <path fill="url(#wingUp)" stroke="#4a0e17" stroke-width="1.4" stroke-linejoin="round" d="M1-3C5-20 22-36 40-33 49-31 47-18 40-11 33-4 18-1 1-3Z"/>
+              <path fill="url(#wingLo)" stroke="#4a0e17" stroke-width="1.4" stroke-linejoin="round" d="M1 0C14 1 30 6 33 17 35 27 25 32 17 28 9 24 3 13 1 0Z"/>
+              <path fill="none" stroke="#4a0e17" stroke-width=".9" opacity=".55" d="M3-4C13-12 24-20 36-26M3-3C15-7 28-10 41-14M3 2C11 8 19 15 24 25"/>
+              <circle cx="35" cy="-24" r="3.6" fill="#fff6d6" stroke="#4a0e17" stroke-width=".9"/>
+              <circle cx="40" cy="-14" r="2" fill="#fff6d6"/>
+              <circle cx="22" cy="17" r="3" fill="#f3e5ab" stroke="#4a0e17" stroke-width=".8"/>
+              <path fill="#d4af37" d="M42-31c3 1 4 4 3 7-2-2-3-4-3-7Z"/>
             </g>
           </defs>
-          <g class="seal-half l" clip-path="url(#sealL)"><use href="#sealArt"/></g>
-          <g class="seal-half r" clip-path="url(#sealR)"><use href="#sealArt"/></g>
+          <g class="pw pl"><use href="#wingHalf" transform="scale(-1 1)"/></g>
+          <g class="pw pr"><use href="#wingHalf"/></g>
+          <path d="M0-14C3-14 3-6 2.4 4 2 14 1 20 0 22-1 20-2 14-2.4 4-3-6-3-14 0-14Z" fill="#4a0e17"/>
+          <circle cy="-16" r="3.4" fill="#4a0e17"/>
+          <path d="M-1-18C-4-26-8-31-13-34M1-18C4-26 8-31 13-34" fill="none" stroke="#4a0e17" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="-13" cy="-34" r="1.8" fill="#4a0e17"/><circle cx="13" cy="-34" r="1.8" fill="#4a0e17"/>
         </svg>
-        <span class="seal-mono">পি<i>ও</i>রে</span>
       </button>
     </div>
-    <p class="env-hint">সিলে স্পর্শ করে নিমন্ত্রণ খুলুন <span lang="en">Tap the seal to open</span></p>
+    <p class="env-hint">প্রজাপতিকে স্পর্শ করে নিমন্ত্রণ খুলুন <span lang="en">Tap the butterfly to open</span></p>
   </div>
 
   <main id="main">
@@ -112,8 +121,16 @@
       <p class="shubho">শুভ বিবাহ</p>
       <h2 class="title">গুরুজনদের আশীর্বাদে <span lang="en">With the heavenly &amp; heartfelt blessings of</span></h2>
       <div class="elders">
-        <p><span>স্বর্গীয় নিখিল চন্দ্র বনিক</span><span>চিত্ররেখা বনিক</span></p>
-        <p><span>গোবিন্দ বিশ্বাস</span><span>সূর্য্য রানী বিশ্বাস</span></p>
+        <div class="side">
+          <h3>বরপক্ষ <span lang="en">Groom’s parents</span></h3>
+          <p><span class="who">বরের পিতা</span>স্বর্গীয় নিখিল চন্দ্র বনিক</p>
+          <p><span class="who">বরের মাতা</span>চিত্ররেখা বনিক</p>
+        </div>
+        <div class="side">
+          <h3>কনেপক্ষ <span lang="en">Bride’s parents</span></h3>
+          <p><span class="who">কনের পিতা</span>গোবিন্দ বিশ্বাস</p>
+          <p><span class="who">কনের মাতা</span>সূর্য্য রানী বিশ্বাস</p>
+        </div>
       </div>
       <div class="couple-stage">
         <svg class="mandala" id="mandala" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
@@ -124,41 +141,28 @@
     <!-- 4. Groom & bride -->
     <section class="people" id="couple">
       <svg class="bloom" viewBox="0 0 120 64" aria-hidden="true"><use href="#lotus"/></svg>
-      <h2 class="title">বর ও কনে <span lang="en">The groom and the bride</span></h2>
-      <p class="hint">ছবি দেখতে কার্ডে ট্যাপ করুন <span lang="en">Tap a card to turn it</span></p>
+      <h2 class="title">বর ও কনের পরিচয় <span lang="en">About the groom and the bride</span></h2>
       <div class="people-grid">
-        <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="বর, পিযুষ কান্তি বনিক। কার্ড ওল্টান">
-          <div class="flip-inner">
-            <div class="face front">
-              <img loading="lazy" src="assets/art/groom-cartoon.webp" width="347" height="1100" alt="" />
-              <p class="face-role">বর</p>
-              <span class="tap-pill" aria-hidden="true">ট্যাপ করুন <span lang="en">tap</span></span>
-            </div>
-            <div class="face back">
-              <img class="portrait" loading="lazy" src="assets/photos/groom-portrait.webp" width="720" height="900" alt="পিযুষ কান্তি বনিক" />
-              <h3>পিযুষ কান্তি বনিক</h3>
-              <p class="name-en" lang="en">Pijush Kanti Banik</p>
-              <p>পিতা: স্বর্গীয় নিখিল চন্দ্র বনিক<br />মাতা: চিত্ররেখা বনিক</p>
-              <p class="addr">২৯৮, মায়ামৃগ ভবন, দক্ষিণ সহদেবপুর, ফেনী সদর, ফেনী-৩৯০০</p>
-            </div>
-          </div>
-        </div>
-        <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="কনে, রেখা বিশ্বাস। কার্ড ওল্টান">
-          <div class="flip-inner">
-            <div class="face front">
-              <img loading="lazy" src="assets/art/bride-cartoon.webp" width="441" height="1100" alt="" />
-              <p class="face-role">কনে</p>
-              <span class="tap-pill" aria-hidden="true">ট্যাপ করুন <span lang="en">tap</span></span>
-            </div>
-            <div class="face back">
-              <img class="portrait" loading="lazy" src="assets/photos/bride-portrait.webp" width="440" height="550" alt="রেখা বিশ্বাস" />
-              <h3>রেখা বিশ্বাস</h3>
-              <p class="name-en" lang="en">Rekha Biswas</p>
-              <p>পিতা: গোবিন্দ বিশ্বাস<br />মাতা: সূর্য্য রানী বিশ্বাস</p>
-              <p class="addr">গ্রাম: দেবুখালী, পোস্ট অফিস: নবাবগঞ্জ, থানা: নবাবগঞ্জ, জেলা: ঢাকা</p>
-            </div>
-          </div>
-        </div>
+        <article class="person">
+          <p class="person-role">বর <span lang="en">The groom</span></p>
+          <h3>পিযুষ কান্তি বনিক</h3>
+          <p class="name-en" lang="en">Pijush Kanti Banik</p>
+          <dl>
+            <dt>পিতা</dt><dd>স্বর্গীয় নিখিল চন্দ্র বনিক</dd>
+            <dt>মাতা</dt><dd>চিত্ররেখা বনিক</dd>
+            <dt>ঠিকানা</dt><dd>২৯৮, মায়ামৃগ ভবন, দক্ষিণ সহদেবপুর, ফেনী সদর, ফেনী-৩৯০০</dd>
+          </dl>
+        </article>
+        <article class="person">
+          <p class="person-role">কনে <span lang="en">The bride</span></p>
+          <h3>রেখা বিশ্বাস</h3>
+          <p class="name-en" lang="en">Rekha Biswas</p>
+          <dl>
+            <dt>পিতা</dt><dd>গোবিন্দ বিশ্বাস</dd>
+            <dt>মাতা</dt><dd>সূর্য্য রানী বিশ্বাস</dd>
+            <dt>ঠিকানা</dt><dd>গ্রাম: দেবুখালী, পোস্ট অফিস: নবাবগঞ্জ, থানা: নবাবগঞ্জ, জেলা: ঢাকা</dd>
+          </dl>
+        </article>
       </div>
     </section>
 
@@ -177,7 +181,7 @@
         <p>অতএব, এই শুভ অনুষ্ঠানে আপনার/আপনাদের সপরিবারে উপস্থিতি ও নবদম্পতিকে আশীর্বাদই আমাদের আয়োজনের পরম প্রাপ্তি।</p>
         <div class="signoff">
           <div><h3>আমন্ত্রণে</h3><p>চিত্ররেখা বনিক</p></div>
-          <div><h3>অভ্যর্থনায়</h3><p>শ্রেষ্ঠা, শারদ, অর্থী, অপরাজিতা, রজত, লিখন</p></div>
+          <div><h3>অভ্যর্থনায়</h3><p>শারদ, শ্রেষ্ঠা, অর্থী, অপরাজিতা, রজত, লিখন</p></div>
         </div>
       </article>
     </section>
@@ -197,23 +201,8 @@
     <!-- 7. Events -->
     <section class="events" id="events">
       <svg class="bloom" viewBox="0 0 120 64" aria-hidden="true"><use href="#lotus"/></svg>
-      <h2 class="title">মাঙ্গলিক ক্রিয়া <span lang="en">The ceremonies</span></h2>
+      <h2 class="title">নিমন্ত্রণ <span lang="en">You are invited</span></h2>
       <div class="event-grid">
-        <article class="event">
-          <svg class="event-icon" viewBox="0 0 60 60" aria-hidden="true"><use href="#fire"/></svg>
-          <h3>শুভ বিবাহ</h3>
-          <p class="event-en" lang="en">The wedding</p>
-          <p class="event-date">রবিবার, ১৩ ডিসেম্বর ২০২৬</p>
-          <p class="event-bn">২৬শে অগ্রহায়ণ ১৪৩৩</p>
-          <dl>
-            <dt>লগ্ন</dt><dd>বিকেল ৫:১৮ মিনিট থেকে রাত ১২:২৯ মিনিট</dd>
-            <dt>স্থান</dt><dd>কনের পিত্রালয়, গ্রাম: দেবুখালী, পোস্ট অফিস: নবাবগঞ্জ, থানা: নবাবগঞ্জ, জেলা: ঢাকা</dd>
-          </dl>
-          <div class="event-actions">
-            <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Debukhali+Nawabganj+Dhaka">মানচিত্রে খুঁজুন</a>
-            <button class="btn ghost" type="button" data-cal="wedding">ক্যালেন্ডারে রাখুন</button>
-          </div>
-        </article>
         <article class="event main">
           <svg class="event-icon" viewBox="0 0 60 60" aria-hidden="true"><use href="#feast"/></svg>
           <h3>বৌভাত ও প্রীতিভোজ</h3>
@@ -289,7 +278,7 @@
   <div class="chat-panel" id="chatPanel" role="dialog" aria-label="বিবাহ সহায়ক" inert>
     <header><div><strong>বিবাহ সহায়ক</strong><span lang="en">Wedding assistant</span></div><button type="button" id="chatClose" aria-label="বন্ধ করুন">×</button></header>
     <div class="chat-body" id="chatBody" aria-live="polite"><div class="msg bot">নমস্কার! সময়, স্থান, পোশাক বা যোগাযোগ নিয়ে প্রশ্ন করুন।<br /><span lang="en">Ask about timing, venue, dress or contacts.</span></div></div>
-    <div class="chips" id="chatChips"><button type="button">বৌভাত কখন?</button><button type="button">বিয়ে কখন?</button><button type="button">স্থান কোথায়?</button><button type="button">Dress code?</button></div>
+    <div class="chips" id="chatChips"><button type="button">বৌভাত কখন?</button><button type="button">যোগাযোগ</button><button type="button">স্থান কোথায়?</button><button type="button">Dress code?</button></div>
     <form id="chatForm"><input id="chatText" aria-label="আপনার প্রশ্ন" placeholder="আপনার প্রশ্ন লিখুন" autocomplete="off" maxlength="200" /><button type="submit" aria-label="পাঠান">➤</button></form>
   </div>
 
@@ -305,7 +294,6 @@
       <path class="fill" d="M18 18q12 24 36 36Q42 30 18 18Z"/><path class="fill" d="M18 18q16 12 36 11Q38 17 18 18Z"/><path class="fill" d="M18 18q12 16 11 36Q17 38 18 18Z"/>
       <circle class="fill" cx="60" cy="60" r="2.6"/><circle class="fill" cx="60" cy="31" r="2"/><circle class="fill" cx="31" cy="60" r="2"/>
     </g>
-    <g id="fire"><path d="M30 5c10 14 18 20 10 34-4 8-16 8-20 0-4-8 4-12 4-20 0 8 6 8 6-14Z"/><path d="M12 48h36M16 54h28"/></g>
     <g id="feast"><circle cx="30" cy="30" r="20"/><circle cx="30" cy="30" r="11"/><path d="M24 30q6-8 12 0-6 8-12 0Z"/></g>
   </defs></svg>
 

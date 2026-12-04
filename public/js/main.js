@@ -224,18 +224,21 @@
     if (!animate) { heroIn(); finishOpen(); return; }
     if (navigator.vibrate) navigator.vibrate(25);
     gsap.timeline({ onComplete: finishOpen })
-      .to('.seal', { scale: 0.92, duration: 0.12, ease: 'power2.out' })
-      .to('.seal', { scale: 1, duration: 0.18, ease: 'back.out(3)' })
-      .to('.seal-mono', { autoAlpha: 0, duration: 0.2 }, '<')
-      .to('.seal-half.l', { x: -14, y: 10, rotation: -24, svgOrigin: '50 100', autoAlpha: 0, duration: 0.6, ease: 'power2.in' })
-      .to('.seal-half.r', { x: 14, y: 10, rotation: 24, svgOrigin: '50 100', autoAlpha: 0, duration: 0.6, ease: 'power2.in' }, '<')
+      .add(() => openBtn.classList.add('flying'))
+      .to('.pfly', { y: -18, scale: 1.12, duration: 0.3, ease: 'power2.out' })
       .to('.env-hint', { autoAlpha: 0, duration: 0.3 }, '<')
-      .add(flutter, '-=.25')
-      .to('.env-flap', { rotationX: 180, duration: 0.8, ease: 'power3.inOut' })
-      .set('.env-flap', { zIndex: -1 }, '-=.4')
-      .to('.env-letter', { yPercent: -62, duration: 0.9, ease: 'expo.out' }, '-=.2')
-      .to('.envelope', { y: -30, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, '+=.25')
-      .add(heroIn, '-=.15');
+      .add(flutter, '-=.05')
+      .to('.pfly', { keyframes: [
+          { x: -innerWidth * 0.12, y: -innerHeight * 0.2, rotation: -18, ease: 'sine.inOut' },
+          { x: innerWidth * 0.18, y: -innerHeight * 0.42, rotation: 14, ease: 'sine.inOut' },
+          { x: innerWidth * 0.05, y: -innerHeight * 0.8, rotation: -6, scale: 0.7, ease: 'sine.in' }], duration: 1.9 }, '<')
+      .to('.pfly', { autoAlpha: 0, duration: 0.4 }, '-=.4')
+      // the envelope opens while the butterfly is still in the air
+      .to('.env-flap', { rotationX: 180, duration: 0.8, ease: 'power3.inOut' }, 0.6)
+      .set('.env-flap', { zIndex: -1 }, 1.0)
+      .to('.env-letter', { yPercent: -62, duration: 0.9, ease: 'expo.out' }, 1.2)
+      .to('.envelope', { y: -30, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 2.35)
+      .add(heroIn, 2.7);
   });
   if (root.classList.contains('sealed')) { scrollTo(0, 0); if (history.scrollRestoration) history.scrollRestoration = 'manual'; }
 
@@ -304,13 +307,6 @@
     const run = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
     document.addEventListener('visibilitychange', run); run();
   }
-
-  /* ---------- Flip cards ---------- */
-  document.querySelectorAll('.flip').forEach((c) => {
-    const t = () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
-    c.addEventListener('click', t);
-    c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
-  });
 
   /* ---------- Countdown to the reception (Bangladesh time) ---------- */
   const TARGET = Date.parse('2026-12-16T13:30:00+06:00');
@@ -381,8 +377,6 @@
 
   /* ---------- Add to calendar (Google Calendar on Android, an .ics file elsewhere) ---------- */
   const CAL = {
-    wedding: { title: 'পিযুষ ও রেখার শুভ বিবাহ', start: '20261213T111800Z', end: '20261213T182900Z',
-      where: 'কনের পিত্রালয়, দেবুখালী, নবাবগঞ্জ, ঢাকা', note: 'লগ্ন: বিকেল ৫:১৮ মিনিট থেকে রাত ১২:২৯ মিনিট' },
     // the card gives only the start (1:30 PM); the end time here is an estimate
     reception: { title: 'পিযুষ ও রেখার বৌভাত ও প্রীতিভোজ', start: '20261216T073000Z', end: '20261216T110000Z',
       where: 'স্মৃতি কমিউনিটি সেন্টার (পুরাতন সোনাগাজী বাস স্ট্যান্ড), পশ্চিম উকিল পাড়া, ফেনী', note: 'দুপুর ১টা ৩০ মিনিট' },
@@ -417,7 +411,7 @@
     { k: ['বৌভাত', 'প্রীতিভোজ', 'reception', 'feast', 'ভোজ', 'lunch', 'খাওয়া', 'কখন', 'when', 'time', 'date', 'তারিখ', 'সময়'],
       a: 'বৌভাত ও প্রীতিভোজ: বুধবার, ১৬ ডিসেম্বর ২০২৬, দুপুর ১টা ৩০ মিনিট, স্মৃতি কমিউনিটি সেন্টার, ফেনী।', e: 'Reception: Wednesday, 16 December 2026, 1:30 PM at Smriti Community Center, Feni.' },
     { k: ['বিয়ে', 'বিবাহ', 'লগ্ন', 'wedding', 'marriage', 'lagna', 'ceremony'], w: 2,
-      a: 'শুভ বিবাহ: রবিবার, ১৩ ডিসেম্বর ২০২৬। লগ্ন বিকেল ৫:১৮ মিনিট থেকে রাত ১২:২৯ মিনিট। স্থান: কনের পিত্রালয়, দেবুখালী, নবাবগঞ্জ, ঢাকা।', e: 'Wedding: Sunday, 13 December 2026. Lagna 5:18 PM to 12:29 AM, at the bride’s family home, Debukhali, Nawabganj, Dhaka.' },
+      a: 'শুভ বিবাহ ১৩ ডিসেম্বর কনের পিত্রালয়ে সম্পন্ন হবে। এই নিমন্ত্রণ বৌভাত ও প্রীতিভোজের জন্য: বুধবার, ১৬ ডিসেম্বর ২০২৬, দুপুর ১টা ৩০ মিনিট, স্মৃতি কমিউনিটি সেন্টার, ফেনী।', e: 'This invitation is for the reception: Wednesday, 16 December 2026, 1:30 PM at Smriti Community Center, Feni.' },
     { k: ['কোথায়', 'স্থান', 'ঠিকানা', 'where', 'venue', 'location', 'address', 'map', 'মানচিত্র', 'direction'], w: 2,
       a: 'বৌভাতের স্থান: স্মৃতি কমিউনিটি সেন্টার (পুরাতন সোনাগাজী বাস স্ট্যান্ড), পশ্চিম উকিল পাড়া, ফেনী। “অনুষ্ঠানস্থল” অংশে মানচিত্র আছে।', e: 'Reception venue: Smriti Community Center, Paschim Ukilpara, Feni. The map is in the venue section.' },
     { k: ['পোশাক', 'পরব', 'dress', 'wear', 'attire'],
