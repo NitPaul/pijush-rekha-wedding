@@ -8,7 +8,7 @@ Static site: HTML, CSS and vanilla JS, with GSAP vendored in `public/js/vendor/`
 1. Go to <https://vercel.com/new> and import this GitHub repository.
 2. Leave every setting as it is (Framework preset: Other, no build command). `vercel.json` already serves `public/`.
 3. Click **Deploy**.
-4. If the address Vercel gives you is not `https://pijush-rekha-wedding.vercel.app`, put the real address in the `og:url`, `og:image` and `twitter:image` tags near the top of `public/index.html` and push. Otherwise WhatsApp and Facebook link previews will have no picture.
+4. If the address Vercel gives you is not `https://pijush-rekha-reception.vercel.app`, put the real address in the `og:url`, `og:image` and `twitter:image` tags near the top of `public/index.html` and push. Otherwise WhatsApp and Facebook link previews will have no picture.
 
 Every push to `main` redeploys automatically.
 
